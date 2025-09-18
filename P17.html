@@ -1,0 +1,37 @@
+<!-- 17. DOM dinámico
+Crea un HTML con <div id="root"></div>.
+Con JS, genera dinámicamente una lista (<ul>) con tareas almacenadas en un arreglo. -->
+
+
+
+    <!DOCTYPE html>                         // Declaración del tipo de documento
+<html lang="es">                // Etiqueta raíz con atributo de idioma 
+<head>                      // Inicio del head
+  <meta charset="UTF-8">           // Configuración de la codificación de caracteres
+  <title>Punto 17</title>           // Título de la página
+</head>
+<body>
+  <h1>Lista de tareas</h1>          // Encabezado principal
+  <div id="root"></div>             // Div donde se insertará la lista de tareas
+
+  <script>                          // Inicio del script JavaScript
+    // Arreglo con tareas
+    const tareas = ["Estudiar", "Hacer ejercicio", "Comprar libros"];      // Arreglo con tareas
+
+    const root = document.getElementById("root");       // Selecciona el elemento con id "root"
+
+    const ul = document.createElement("ul");            // Crea un elemento <ul>
+
+    tareas.forEach(tarea => {                           // Itera sobre cada tarea en el arreglo
+      const li = document.createElement("li");          // Crea un elemento <li>
+      li.textContent = tarea;                           // Asigna el texto de la tarea al <li>
+      ul.appendChild(li);                               // Agrega el <li> al <ul>
+    });
+
+    root.appendChild(ul);                           // Agrega el <ul> al div con id "root"
+  </script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,35 @@
+<!-- 18. Eventos en DOM
+Agrega a cada <li> de la lista un botón "Eliminar". Al hacer clic, debe borrar la tarea correspondiente. -->
+
+
+
+
+    <!DOCTYPE html>                             // Declaración del tipo de documento
+<html lang="es">                                // Etiqueta raíz con atributo de idioma
+<head>                                          // Inicio del head
+  <meta charset="UTF-8">                        // Configuración de la codificación de caracteres
+  <title>Punto 18</title>                       
+</head>                                         
+<body>                                          // Inicio del body
+  <h1>Lista de tareas con eliminar</h1>         // Encabezado principal
+  <div id="root"></div>                         // Div donde se insertará la lista de tareas
+
+  <script>                                      // Inicio del script JavaScript
+    const tareas = ["Estudiar", "Hacer ejercicio", "Comprar libros"];   // Arreglo con tareas
+    const root = document.getElementById("root");       // Selecciona el elemento con id "root"
+    const ul = document.createElement("ul");            // Crea un elemento <ul>
+
+    tareas.forEach(t => {                               // Itera sobre cada tarea en el arreglo
+      const li = document.createElement("li");          // Crea un elemento <li>
+      li.textContent = t;                           // Asigna el texto de la tarea al <li>
+      const btn = document.createElement("button");   // Crea un botón
+      btn.textContent = "Eliminar";                 // Texto del botón
+      btn.onclick = () => li.remove();              // Evento para eliminar el <li> al hacer clic
+      li.appendChild(btn);                          // Agrega el botón al <li>
+      ul.appendChild(li);                       // Agrega el <li> al <ul>
+    });
+
+    root.appendChild(ul);                   // Agrega el <ul> al div con id "root"
+  </script>
+</body>
+</html>
